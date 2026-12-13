@@ -584,26 +584,22 @@ with tab1:
 
     with c_top12:
         metrics_rows_html = "".join(
-            f"""
-            <div class="finding-row {'slate' if idx == 1 else ''}">
-                <div class="finding-head">{html.escape(m['name'])} &mdash; LR {html.escape(m['lr_score'])} | NB {html.escape(m['nb_score'])}</div>
-                <div class="finding-body">{html.escape(m['meaning'])}</div>
-            </div>
-            """
+            f'<div class="finding-row {"slate" if idx == 1 else ""}">'
+            f'<div class="finding-head">{html.escape(m["name"])} &mdash; LR {html.escape(m["lr_score"])} | NB {html.escape(m["nb_score"])}</div>'
+            f'<div class="finding-body">{html.escape(m["meaning"])}</div>'
+            f'</div>'
             for idx, m in enumerate(TOP1_VS_TOP2_EXPLANATION["metrics"])
         )
         st.markdown(
-            f"""
-            <div class="panel-card">
-                <div class="panel-title">{html.escape(TOP1_VS_TOP2_EXPLANATION['title'])}</div>
-                <div class="panel-sub">{html.escape(TOP1_VS_TOP2_EXPLANATION['summary'])}</div>
-                {metrics_rows_html}
-                <div class="finding-row crimson">
-                    <div class="finding-head">Implikasi Praktis</div>
-                    <div class="finding-body">{html.escape(TOP1_VS_TOP2_EXPLANATION['takeaway'])}</div>
-                </div>
-            </div>
-            """,
+            f'<div class="panel-card">'
+            f'<div class="panel-title">{html.escape(TOP1_VS_TOP2_EXPLANATION["title"])}</div>'
+            f'<div class="panel-sub">{html.escape(TOP1_VS_TOP2_EXPLANATION["summary"])}</div>'
+            f'{metrics_rows_html}'
+            f'<div class="finding-row crimson">'
+            f'<div class="finding-head">Implikasi Praktis</div>'
+            f'<div class="finding-body">{html.escape(TOP1_VS_TOP2_EXPLANATION["takeaway"])}</div>'
+            f'</div>'
+            f'</div>',
             unsafe_allow_html=True,
         )
 

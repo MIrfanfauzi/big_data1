@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Interactive Web Analytics Dashboards (Plotly + Supabase Live / CSV Fallback).
+"""Interactive Web Analytics Dashboards (Plotly + Local CSV Exports).
 
 Replaces static Tableau PNG exports with 4 interactive, cross-filtered dashboards:
 1. Job Market Overview & Indonesia Province Map
@@ -17,8 +17,6 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 import streamlit.components.v1 as components
-
-from services.supabase_client import SupabaseService, _get_secret
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXPORTS_DIR = os.path.join(BASE_DIR, "tableau_exports")
@@ -111,9 +109,21 @@ def _normalize_bool_col(series: pd.Series) -> pd.Series:
     return series.map(_parse)
 
 
+def _get_config_value(key: str, default: str = "") -> str:
+    val = os.environ.get(key)
+    if val:
+        return val
+    try:
+        if key in st.secrets:
+            return str(st.secrets[key])
+    except Exception:
+        pass
+    return default
+
+
 @st.cache_data(ttl=120, show_spinner=False)
-def load_analytics_views(prefer_supabase: bool = True) -> Dict[str, Any]:
-    """Load the 6 SQL views from Supabase (with pagination) or fallback to local CSV exports."""
+def load_analytics_views() -> Dict[str, Any]:
+    """Load the 6 analytical views from local CSV exports in tableau_exports/."""
     views = [
         "vw_job_category_distribution",
         "vw_job_location_distribution",
@@ -123,23 +133,9 @@ def load_analytics_views(prefer_supabase: bool = True) -> Dict[str, Any]:
         "vw_prediction_trends",
     ]
     frames: Dict[str, pd.DataFrame] = {}
-    live_views = 0
-
-    svc = SupabaseService(use_service_role=False) if prefer_supabase else None
-    supa_ready = False
-    if svc is not None and svc.is_connected:
-        supa_ready, _ = svc.test_connection()
 
     for v in views:
-        df = pd.DataFrame()
-        if supa_ready and svc is not None:
-            rows, err = svc.fetch_view_all(v, page_size=1000, max_pages=25)
-            if not err and rows:
-                df = pd.DataFrame(rows)
-                live_views += 1
-        if df.empty:
-            df = _read_csv_if_exists(os.path.join(EXPORTS_DIR, f"{v}.csv"))
-        frames[v] = df
+        frames[v] = _read_csv_if_exists(os.path.join(EXPORTS_DIR, f"{v}.csv"))
 
     df_summary = frames["vw_prediction_summary"]
     if not df_summary.empty and "is_correct" in df_summary.columns:
@@ -175,12 +171,7 @@ def load_analytics_views(prefer_supabase: bool = True) -> Dict[str, Any]:
     if df_runs.empty:
         df_runs = _read_csv_if_exists(os.path.join(BASE_DIR, "artifacts_v2", "metrics_v2.csv"))
 
-    if live_views == len(views):
-        source_label = "Supabase PostgreSQL (Live SQL Views)"
-    elif live_views > 0:
-        source_label = f"Campuran: {live_views}/{len(views)} View Supabase + CSV Lokal"
-    else:
-        source_label = "CSV Lokal (tableau_exports/)"
+    source_label = "CSV Lokal (tableau_exports/)"
 
     return {
         "views": frames,
@@ -190,7 +181,6 @@ def load_analytics_views(prefer_supabase: bool = True) -> Dict[str, Any]:
         "df_class_report": df_class_report,
         "df_runs": df_runs,
         "source_label": source_label,
-        "live_views": live_views,
     }
 
 
@@ -840,8 +830,8 @@ def _render_tableau_embed_mode() -> None:
     }
     selected_dash = st.radio("Pilih Dashboard Tableau:", list(dashboards.keys()), horizontal=True, key="tbl_embed_sel")
     info = dashboards[selected_dash]
-    st.caption(f"**Sumber SQL Views:** {info['views']} | **Cakupan:** {info['metrics']}")
-    configured_url = _get_secret(info["env"], "")
+    st.caption(f"**Sumber Dataset:** {info['views']} | **Cakupan:** {info['metrics']}")
+    configured_url = _get_config_value(info["env"], "")
     custom_url = st.text_input(
         "URL Embed Tableau (Tableau Public / Tableau Cloud Share Link):",
         value=configured_url,
@@ -877,22 +867,16 @@ def render_interactive_analytics_page() -> None:
     """Render the main 4-dashboard interactive web analytics page."""
     st.markdown("## Analitik pasar kerja dan rekrutmen")
     st.markdown(
-        "Ringkasan kebutuhan pasar kerja, keterampilan yang paling dicari, dan performa model klasifikasi dari Supabase SQL Views."
+        "Ringkasan kebutuhan pasar kerja, keterampilan yang paling dicari, dan performa model klasifikasi dari artefak CSV lokal."
     )
 
-    c_mode, c_src, c_ref = st.columns([2.2, 1.3, 0.7])
+    c_mode, c_ref = st.columns([3.5, 0.7])
     with c_mode:
         view_mode = st.radio(
             "Mode tampilan:",
             ["Web interaktif", "Embed Tableau", "Pratinjau PNG Tableau"],
             horizontal=True,
             key="analytics_view_mode",
-        )
-    with c_src:
-        src_choice = st.selectbox(
-            "Sumber data:",
-            ["Supabase Live (Fallback CSV)", "CSV Lokal (Cepat)"],
-            key="analytics_data_src",
         )
     with c_ref:
         st.markdown("<div style='height: 27px;'></div>", unsafe_allow_html=True)
@@ -907,9 +891,8 @@ def render_interactive_analytics_page() -> None:
         _render_static_png_mode()
         return
 
-    prefer_supa = src_choice.startswith("Supabase")
     with st.spinner("Memuat data analitik..."):
-        data = load_analytics_views(prefer_supabase=prefer_supa)
+        data = load_analytics_views()
 
     st.caption(f"Sumber aktif: {data['source_label']}")
 

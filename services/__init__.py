@@ -1,1 +1,1 @@
-# Services package for Supabase, PySpark Inference Client, and Streamlit UI Pages
+# Services package for analytics engine, geographic mapping, insights, and interactive charts

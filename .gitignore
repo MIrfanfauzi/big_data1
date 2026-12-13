@@ -14,9 +14,11 @@ merged_jobs.csv
 merged_jobs_clean_v2.csv
 data/
 
-# Saved heavy PySpark model binaries (export via scripts/export_pyspark_models.py)
+# Saved heavy PySpark model binaries & final submission bundle
 saved_models/
 drive-download-*/
+12_Final_Report/
+12_Final_Report.zip
 
 # OS / IDE
 .DS_Store
