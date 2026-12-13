@@ -20,11 +20,26 @@ from services.inference_client import PySparkInferenceClient
 from services.supabase_client import SupabaseService, _get_secret
 
 
-def render_single_classification_page(categories: List[str]):
-    st.markdown("## 🎯 Klasifikasi Satu Lowongan Kerja (Real-Time PySpark)")
+def _render_page_banner(title: str, subtitle: str, badge: str = "PySpark MLlib") -> None:
     st.markdown(
-        "Masukkan detail lowongan pekerjaan untuk diprediksi menggunakan model **PySpark MLlib** "
-        "yang telah dilatih dan disimpan (`PipelineModel`). Hasil prediksi otomatis disimpan ke **Supabase PostgreSQL**."
+        f"""
+        <div class="sinergia-banner">
+            <div>
+                <div class="sinergia-badge">{badge}</div>
+                <h2 class="sinergia-banner-title">{title}</h2>
+                <p class="sinergia-banner-sub">{subtitle}</p>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+
+def render_single_classification_page(categories: List[str]):
+    _render_page_banner(
+        "Single Job Classification",
+        "Predict job category in real time using the trained PySpark MLlib PipelineModel (Title-Boosted TF-IDF + L2) and store results in Supabase PostgreSQL.",
+        badge="Real-Time Inference",
     )
 
     api_client = PySparkInferenceClient()
@@ -105,10 +120,10 @@ def render_single_classification_page(categories: List[str]):
 
 
 def render_batch_classification_page():
-    st.markdown("## 📦 Batch Classification (Upload CSV)")
-    st.markdown(
-        "Unggah file CSV berisi banyak lowongan untuk diklasifikasikan secara batch oleh **PySpark Inference API** "
-        "dan dicatat pada tabel `batch_jobs` di Supabase."
+    _render_page_banner(
+        "Batch Classification (CSV Upload)",
+        "Upload a CSV dataset of job postings for distributed-style batch inference via PySpark API and automatic logging to Supabase batch_jobs.",
+        badge="Batch Pipeline",
     )
 
     api_client = PySparkInferenceClient()
@@ -187,8 +202,22 @@ def render_batch_classification_page():
 
                 fig_batch = px.bar(
                     df_res["predicted_category"].value_counts().reset_index(),
-                    x="count", y="predicted_category", orientation="h",
-                    title="Distribusi Kategori Hasil Batch", template="plotly_dark"
+                    x="count",
+                    y="predicted_category",
+                    orientation="h",
+                    title="Predicted Category Distribution (Batch Output)",
+                    color="count",
+                    color_continuous_scale=["#FF9248", "#F25C3B", "#D9264E"],
+                    template="plotly_white",
+                )
+                fig_batch.update_layout(
+                    paper_bgcolor="rgba(0,0,0,0)",
+                    plot_bgcolor="rgba(0,0,0,0)",
+                    font=dict(family="Inter, sans-serif", color="#1F2937"),
+                    yaxis=dict(autorange="reversed", title=""),
+                    xaxis=dict(title="Job Count", gridcolor="#F1F3F5"),
+                    coloraxis_showscale=False,
+                    margin=dict(l=20, r=20, t=44, b=20),
                 )
                 st.plotly_chart(fig_batch, use_container_width=True)
 
@@ -205,7 +234,11 @@ def render_batch_classification_page():
 
 
 def render_prediction_history_page(categories: List[str]):
-    st.markdown("## 📜 Riwayat Klasifikasi (Supabase PostgreSQL)")
+    _render_page_banner(
+        "Prediction History",
+        "Inspect, filter, and export real-time and batch job classification records stored in Supabase PostgreSQL.",
+        badge="Supabase PostgreSQL",
+    )
     supa = SupabaseService(use_service_role=False)
     ok, msg = supa.test_connection()
 

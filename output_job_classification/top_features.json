@@ -1,93 +1,93 @@
 {
     "Admin & HR": [
         "administration",
-        "recruiter",
-        "admin",
-        "legal",
-        "payroll"
+        "hr",
+        "office",
+        "internship",
+        "microsoft office"
     ],
     "Customer Service": [
-        "ttl_customer",
-        "skills customer",
-        "penagihan",
-        "gamer",
-        "solving customer"
+        "job_type_part_time",
+        "customer",
+        "officer penagihan",
+        "customer support",
+        "problem"
     ],
     "Design & Media": [
-        "instagram marketing",
-        "marketing social",
-        "content",
-        "drink",
-        "ttl_design"
+        "bar",
+        "interior",
+        "sales marketing",
+        "media",
+        "instagram marketing"
     ],
     "Education": [
-        "tutor",
         "teacher",
-        "teachers",
-        "dosen",
-        "training"
+        "tutor",
+        "principal",
+        "trainer",
+        "dosen"
     ],
     "Finance & Accounting": [
         "accounting",
-        "budget",
         "finance",
-        "tax",
-        "audit"
+        "financial",
+        "collection",
+        "ar"
     ],
     "Healthcare": [
+        "dokter",
         "apoteker",
-        "pharmacy",
-        "pharmacist",
-        "radiografer",
-        "bidan"
+        "nurse",
+        "bidan",
+        "beauty"
     ],
     "Hospitality & F&B": [
-        "chef",
-        "tour",
-        "cook",
         "cleaning",
-        "restaurant"
+        "cook",
+        "cleaning service",
+        "chef",
+        "char: f "
     ],
     "IT & Engineering": [
-        "database",
-        "ttl_mekanik",
-        "ttl_proyek",
-        "partner collection",
-        "restaurant management"
+        "mekanik",
+        "it",
+        "engineer",
+        "restaurant",
+        "ashta"
     ],
     "Manufacturing": [
-        "machine operator",
-        "packing teamwork",
-        "maintenance mekanik",
-        "teamwork packing",
-        "mekanik"
+        "packing",
+        "mekanik",
+        "ppic",
+        "operator",
+        "production"
     ],
     "Marketing": [
-        "ttl_marketing",
-        "seo",
+        "marketing",
+        "commerce",
+        "kol",
         "marketing communications",
-        "live",
-        "pemasaran"
+        "communications"
     ],
     "Operations & Logistics": [
-        "driving",
-        "logistics management",
-        "team management",
         "logistics",
-        "logistics distribution"
+        "warehouse",
+        "commerce",
+        "management",
+        "driver"
     ],
     "Other": [
+        "store",
+        "job_type_part_time",
         "gardener",
         "kebun",
-        "geologist",
-        "ttl_strategy",
-        "store operations"
+        "sales promotor"
     ],
     "Sales & Business": [
-        "ttl_sales",
-        "kasir",
         "sales",
-        "store operations",
-        "account manager"
+        "cashier",
+        "kasir",
+        "store",
+        "sales strategy"
     ]
 }

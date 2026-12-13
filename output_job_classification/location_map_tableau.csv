@@ -1,0 +1,38 @@
+﻿country,province,lat,lon,total_jobs,top_category,accuracy_pct,avg_salary_max
+Indonesia,Jakarta Raya,-6.2088,106.8456,4892,Sales & Business,81.05,6539756.0
+Indonesia,Jawa Barat,-6.9175,107.6191,2373,Sales & Business,82.3,4801113.0
+Indonesia,Jawa Timur,-7.2575,112.7521,1852,Sales & Business,80.72,4183365.0
+Indonesia,Bali,-8.6705,115.2126,1652,Hospitality & F&B,80.87,4821086.0
+Indonesia,Banten,-6.1783,106.6319,1623,Sales & Business,83.86,5742908.0
+Indonesia,Jawa Tengah,-6.9667,110.4167,1139,Sales & Business,79.19,4029273.0
+Indonesia,DI Yogyakarta,-7.7956,110.3695,798,Hospitality & F&B,81.45,3384926.0
+Indonesia,Sumatera Utara,3.5952,98.6722,296,Sales & Business,83.45,4618923.0
+Indonesia,Kepulauan Riau,1.0456,104.0305,183,Manufacturing,72.68,8124552.0
+Indonesia,Kalimantan Timur,-0.5022,117.1536,143,Sales & Business,82.52,6062579.0
+Indonesia,Sulawesi Selatan,-5.1477,119.4327,120,Sales & Business,80.83,5022087.0
+Indonesia,Riau,0.5071,101.4478,106,Sales & Business,74.53,5129854.0
+Indonesia,Kalimantan Barat,-0.0263,109.3425,103,Sales & Business,85.44,4678707.0
+Indonesia,Lampung,-5.4292,105.261,82,Sales & Business,84.15,4112934.0
+Indonesia,Nusa Tenggara Barat,-8.5833,116.1167,63,Hospitality & F&B,79.37,8107320.0
+Indonesia,Sulawesi Utara,1.4748,124.8421,62,Finance & Accounting,79.03,6259834.0
+Indonesia,Sumatera Selatan,-2.9761,104.7754,62,Hospitality & F&B,75.81,4384412.0
+Indonesia,Jambi,-1.6101,103.6131,49,Sales & Business,81.63,5960211.0
+Indonesia,Sumatera Barat,-0.9471,100.4172,44,Sales & Business,86.36,4457143.0
+Indonesia,Kalimantan Tengah,-2.2136,113.9108,41,Sales & Business,80.49,7422500.0
+Indonesia,Kalimantan Selatan,-3.3194,114.5908,32,Finance & Accounting,84.38,3891176.0
+Indonesia,Sulawesi Tengah,-0.8917,119.8707,28,Sales & Business,60.71,9989964.0
+Indonesia,Sulawesi Tenggara,-3.9985,122.5129,25,Sales & Business,76.0,9714286.0
+Indonesia,Aceh,5.5483,95.3238,20,Sales & Business,80.0,7200000.0
+Indonesia,Nusa Tenggara Timur,-10.1772,123.607,15,Sales & Business,86.67,4500000.0
+Indonesia,Maluku Utara,0.7893,127.3842,14,Sales & Business,85.71,4932530.0
+Indonesia,Kalimantan Utara,2.8375,117.3653,12,Sales & Business,75.0,6583333.0
+Indonesia,Papua,-2.5916,140.669,12,Sales & Business,100.0,6400000.0
+Indonesia,Bangka Belitung,-2.1316,106.1169,11,Sales & Business,81.82,7075000.0
+Indonesia,Bengkulu,-3.7928,102.2608,10,Sales & Business,100.0,5066667.0
+Indonesia,Gorontalo,0.5435,123.0568,8,Sales & Business,87.5,9000000.0
+Indonesia,Maluku,-3.6954,128.1814,8,Finance & Accounting,75.0,4766667.0
+Indonesia,Papua Barat,-0.8615,134.062,7,Finance & Accounting,85.71,0.0
+Indonesia,Papua Selatan,-8.4932,140.4018,6,Manufacturing,83.33,3500000.0
+Indonesia,Papua Tengah,-3.3667,135.4833,6,Manufacturing,83.33,8000000.0
+Indonesia,Papua Barat Daya,-0.8762,131.2558,4,Sales & Business,100.0,0.0
+Indonesia,Sulawesi Barat,-2.6775,118.8861,2,IT & Engineering,50.0,7500000.0

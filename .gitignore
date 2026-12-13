@@ -16,6 +16,7 @@ data/
 
 # Saved heavy PySpark model binaries (export via scripts/export_pyspark_models.py)
 saved_models/
+drive-download-*/
 
 # OS / IDE
 .DS_Store
