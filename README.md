@@ -2,6 +2,9 @@
 
 Proyek Akhir Big Data (**Kelompok 12**): sistem *end-to-end* klasifikasi otomatis lowongan kerja ke dalam **13 kategori pekerjaan** berbasis **Glints dataset (78.604 baris)**, **Apache Spark (PySpark MLlib)** / **Multi-Field TF-IDF (Logistic Regression & Naive Bayes)**, **Dashboard Analitik Streamlit**, serta **Visualisasi Tableau Desktop**.
 
+> **Live Dashboard Deployment (Streamlit Community Cloud):** https://bigdata1-fc2cxkyhsbasxy2cwlvij2.streamlit.app/
+> **Repository GitHub:** https://github.com/Ridhorizqullah/big_data
+
 ---
 
 ## 1. Deskripsi Proyek & Kesimpulan Hasil Utama
