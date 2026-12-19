@@ -61,6 +61,52 @@ PROVINCE_COORDS: Dict[str, Tuple[float, float]] = {
     "Papua Barat Daya": (-0.8762, 131.2558),
 }
 
+PROVINCE_TO_REGION: Dict[str, str] = {
+    "Aceh": "Sumatera",
+    "Sumatera Utara": "Sumatera",
+    "Sumatera Barat": "Sumatera",
+    "Riau": "Sumatera",
+    "Kepulauan Riau": "Sumatera",
+    "Jambi": "Sumatera",
+    "Sumatera Selatan": "Sumatera",
+    "Bangka Belitung": "Sumatera",
+    "Bengkulu": "Sumatera",
+    "Lampung": "Sumatera",
+    "Jakarta Raya": "Jawa",
+    "Banten": "Jawa",
+    "Jawa Barat": "Jawa",
+    "Jawa Tengah": "Jawa",
+    "DI Yogyakarta": "Jawa",
+    "Jawa Timur": "Jawa",
+    "Bali": "Bali & Nusa Tenggara",
+    "Nusa Tenggara Barat": "Bali & Nusa Tenggara",
+    "Nusa Tenggara Timur": "Bali & Nusa Tenggara",
+    "Kalimantan Barat": "Kalimantan",
+    "Kalimantan Tengah": "Kalimantan",
+    "Kalimantan Selatan": "Kalimantan",
+    "Kalimantan Timur": "Kalimantan",
+    "Kalimantan Utara": "Kalimantan",
+    "Sulawesi Utara": "Sulawesi",
+    "Gorontalo": "Sulawesi",
+    "Sulawesi Tengah": "Sulawesi",
+    "Sulawesi Barat": "Sulawesi",
+    "Sulawesi Selatan": "Sulawesi",
+    "Sulawesi Tenggara": "Sulawesi",
+    "Maluku": "Maluku & Papua",
+    "Maluku Utara": "Maluku & Papua",
+    "Papua": "Maluku & Papua",
+    "Papua Barat": "Maluku & Papua",
+    "Papua Selatan": "Maluku & Papua",
+    "Papua Tengah": "Maluku & Papua",
+    "Papua Pegunungan": "Maluku & Papua",
+    "Papua Barat Daya": "Maluku & Papua",
+}
+
+
+def get_region(province: str) -> str:
+    """Map an Indonesian province name to its 6-region island group."""
+    return PROVINCE_TO_REGION.get(province, FALLBACK_LABEL)
+
 # Province aliases (lowercase -> canonical province name)
 PROVINCE_ALIASES: List[Tuple[str, str]] = [
     ("papua barat daya", "Papua Barat Daya"),

@@ -1,0 +1,266 @@
+TEKS SLIDE PRESENTASI - KELOMPOK 12
+(Salin teks di bawah tiap slide ke Canva. Baris "[Gambar: ...]" bukan untuk ditempel, itu petunjuk gambar.)
+Gambar ada di folder: 12_Final_Report/02_Final_Report/LaTeX_Source/gambar/
+
+
+==================================================
+SLIDE 1 - JUDUL
+==================================================
+
+KLASIFIKASI KATEGORI LOWONGAN PEKERJAAN BERDASARKAN INFORMASI TEKS MENGGUNAKAN TF-IDF DAN PERBANDINGAN LOGISTIC REGRESSION DAN NAIVE BAYES
+
+Kelompok 12
+Muhammad Irfan Fauzi (20230140136)
+Muhammad Ridho Rizqulloh (20230140131)
+
+
+==================================================
+SLIDE 2 - MASALAH
+==================================================
+
+1. APA MASALAH YANG DIANGKAT?
+
+Kategori bidang pekerjaan pada lowongan kerja online tidak bisa diandalkan: lowongan dengan fungsi yang sama bisa tercatat di kategori yang berbeda.
+
+Bukti dari data kami (78.604 lowongan dari Glints, JobStreet, Karirhub):
+- 12.637 label (16,1%) ternyata keliru dan harus diperbaiki.
+- 1.091 kelompok iklan kembar (isi sama) diberi label yang saling bertentangan.
+- IT & Engineering tercatat 13.140 lowongan, seharusnya hanya 6.705.
+
+Satu fungsi pekerjaan, banyak nama:
+Social Media Officer · Digital Marketing Specialist · Admin Sosial Media
+→ seharusnya satu kategori yang sama: Marketing.
+
+
+==================================================
+SLIDE 3 - PENYEBAB
+==================================================
+
+2. APA PENYEBAB MASALAH TERSEBUT?
+
+01 Tiap portal punya cara mengelompokkan sendiri
+Glints, JobStreet, dan Karirhub memakai daftar kategori yang berbeda, sehingga saat digabung tidak ada satu standar.
+
+02 Judul ditulis bebas, dalam dua bahasa
+Perusahaan menamai jabatan sesukanya, mencampur bahasa Indonesia dan Inggris.
+
+03 Satu lowongan merangkap beberapa peran
+4.283 lowongan menggabungkan dua peran (mis. "SPG / SPB"); teknisi bisa masuk IT maupun Manufacturing, sales dan marketing sering digabung.
+
+04 Jumlahnya terlalu banyak untuk dicek manual
+Puluhan ribu iklan dari banyak portal. Memeriksa dan memberi label satu per satu tidak realistis, dan aturan kata kunci sederhana mudah keliru.
+
+
+==================================================
+SLIDE 4 - DAMPAK
+==================================================
+
+3. APA DAMPAK JIKA MASALAH TIDAK DISELESAIKAN?
+
+Pencari kerja
+Lowongan yang relevan berpotensi tidak muncul saat mereka memfilter berdasarkan kategori.
+
+Perusahaan / rekruter
+Iklan berpotensi tidak sampai ke pelamar yang tepat karena tercatat di kategori yang salah.
+
+Analisis pasar kerja
+Hitungan lowongan per bidang dan per provinsi menjadi bias. Misalnya kebutuhan tenaga IT terlihat hampir 2x lipat dari sebenarnya, karena tercampur juru masak, tenaga penjualan, dan operator pabrik.
+
+(teks kecil di bawah)
+Dampak pada pencari kerja dan rekruter adalah implikasi; dampak pada analisis pasar kerja terukur dari data.
+
+
+==================================================
+SLIDE 5 - SOLUSI (GAMBARAN BESAR)
+==================================================
+
+4. APA SOLUSI UNTUK MENYELESAIKAN MASALAH TERSEBUT?
+
+Membangun klasifikasi otomatis yang memberi kategori secara konsisten berdasarkan isi teks lowongan, bukan bergantung pada label bawaan tiap portal.
+
+1. Gabung & bersihkan data
+3 portal → 78.604 baris, 13 kategori, label diperbaiki.
+
+2. Olah & latih model
+PySpark MLlib (pembanding) dan Multi-Field TF-IDF (model utama).
+
+3. Simpan artefak
+Hasil evaluasi disimpan di HDFS.
+
+4. Sajikan
+Dashboard Streamlit daring + peta provinsi.
+
+[Gambar: arsitektur_sistem.png]
+[PERHATIAN: di gambar ini ganti "lowongan Glints 78.604 baris" → "lowongan 3 portal, 78.604 baris" dan "baseline: 74,35%" → "baseline E1: 77,59%"]
+
+
+==================================================
+SLIDE 6 - SOLUSI 1
+==================================================
+
+SOLUSI 1 — DATA BERSIH & PENGUJIAN YANG JUJUR
+
+- Perbaikan label: 12.637 label (16,1%) diperbaiki dengan aturan berbasis domain.
+- Pembersihan teks: huruf kecil, hapus URL/HTML, pertahankan istilah seperti C++ dan C#, buang kata henti.
+- Pembagian per kelompok judul: judul yang sama selalu berada di satu bagian saja.
+  Latih 49.534 · Validasi 12.188 · Uji 16.882
+
+Kenapa penting?
+Pada percobaan awal (E1), 37,33% data uji punya judul yang sama persis dengan data latih. Model seperti "sudah melihat kunci jawaban", sehingga skornya terlalu optimistis. Pembagian per kelompok judul menutup celah ini.
+
+[Gambar (opsional, kecil): s1_alur_integrasi_dataset.png]
+
+
+==================================================
+SLIDE 7 - SOLUSI 2
+==================================================
+
+SOLUSI 2 — MULTI-FIELD TF-IDF
+
+Kenapa teks lowongan sulit diklasifikasikan?
+- Deskripsi penuh teks umum (boilerplate): profil perusahaan, tunjangan, dan ajakan melamar muncul di semua kategori.
+- Judul pendek, deskripsi panjang: judul rata-rata 3 kata, deskripsi 75 kata. Jika digabung, kata jabatan "kalah suara".
+
+Jawaban kami:
+Alih-alih menggabung semua teks jadi satu, setiap kolom diolah terpisah dan diberi bobot sesuai seberapa informatifnya.
+
+Blok fitur                                   Bobot
+Judul (kata)                                 1,8
+Judul (potongan huruf 3–5 karakter)          1,2
+Keahlian + tanggung jawab                    1,1
+Deskripsi                                    0,55
+Metadata (tipe kerja, pengalaman, dll.)      0,25
+
+Judul diberi bobot tertinggi, deskripsi terendah → deskripsi panjang tidak lagi menenggelamkan kata jabatan.
+Model yang dibandingkan: Logistic Regression, Complement Naive Bayes, Multinomial Naive Bayes.
+
+
+==================================================
+SLIDE 8 - HASIL: PERFORMA MODEL
+==================================================
+
+5. HASIL YANG DICAPAI — PERFORMA MODEL
+
+Tahap / Model                                Akurasi   Top-2    Weighted F1
+E2 — PySpark, judul + LR                     76,75%    -        76,98%
+E3 — Logistic Regression (Multi-Field)       81,53%    91,41%   80,89%
+E3 — Complement Naive Bayes                  78,51%    89,25%   77,30%
+E3 — Multinomial Naive Bayes                 77,43%    89,44%   76,90%
+
+- Multi-Field TF-IDF menaikkan akurasi +4,78 poin (76,75% → 81,53%) pada data uji yang sama (16.882 lowongan).
+- Top-2 91,41%: jika tebakan pertama meleset, kategori yang benar hampir selalu ada di urutan kedua.
+- Trade-off: Logistic Regression paling akurat (latih ±158 detik); Naive Bayes sedikit lebih rendah tapi latih < 1 detik.
+
+[Gambar (opsional): s2_progres_eksperimen.png]
+[Tips Canva: tabel di atas lebih rapi dibuat ulang pakai fitur Tabel di Canva]
+
+
+==================================================
+SLIDE 9 - HASIL PER KATEGORI
+==================================================
+
+HASIL PER KATEGORI — MANA YANG MUDAH, MANA YANG SULIT
+
+Paling akurat (F1)
+- Education — 94,4%
+- Hospitality & F&B — 91,1%
+- Healthcare — 90,3%
+- Finance & Accounting — 90,2%
+→ Kosakatanya khas (guru, perawat, akuntan, barista).
+
+Paling sulit
+- Other — 18,0%
+- Customer Service — 59,5%
+- IT & Engineering — 67,0%
+
+Pasangan yang paling sering tertukar
+- IT & Engineering ↔ Manufacturing — 302 kasus
+- Marketing ↔ Sales & Business — 213 kasus
+- Manufacturing ↔ Operations & Logistics — 198 kasus
+
+Kelas Other lemah bukan murni salah model: 56% isinya berasal dari kategori asli "Services Industry" (waiter, barista, office boy) yang di data lain diberi label Hospitality & F&B. Model mengikuti pola mayoritas; labelnya yang tidak konsisten.
+
+[Gambar: s3_f1_per_kelas.png atau s3_confusion_matrix.png]
+
+
+==================================================
+SLIDE 10 - HASIL: DASHBOARD & PETA
+==================================================
+
+HASIL — DASHBOARD ANALITIK DARING
+
+Dashboard Streamlit dengan 5 tab:
+Ringkasan · Peta Indonesia · Confusion Matrix · Pasar & Gaji · Audit Data
+
+Temuan peta:
+- Lowongan tersebar di 37 provinsi, tetapi terpusat di Jawa–Bali.
+- Jakarta 29,2% · Jawa Barat 13,9% · Jawa Timur 10,7% · Banten 9,7% · Bali 9,2%
+- Lima provinsi ini = lebih dari 72% seluruh lowongan.
+
+bigdata1-fc2cxkyhsbasxy2cwlvij2.streamlit.app
+
+[Gambar: s4_dashboard_peta.png (+ s4_dashboard_ringkasan.png bila muat)]
+[Tips Canva: link di atas bisa dijadikan QR code lewat aplikasi "QR Code" di Canva]
+
+
+==================================================
+SLIDE 11 - KESIMPULAN
+==================================================
+
+KESIMPULAN
+
+Kesimpulan
+1. Kategori lowongan dari 3 portal memang tidak konsisten (16,1% label keliru); data berhasil digabung, dibersihkan, dan dibagi tanpa kebocoran.
+2. Klasifikasi otomatis dapat memberi kategori yang konsisten: dengan memisahkan judul dari deskripsi (Multi-Field TF-IDF), akurasi mencapai 81,53% (Top-2 91,41%).
+3. Logistic Regression terbaik; Naive Bayes jauh lebih cepat dengan akurasi sedikit di bawahnya.
+4. Hasil tersaji di dashboard daring beserta peta sebaran lowongan per provinsi.
+
+Keterbatasan & Saran
+- Label belum divalidasi manusia → validasi manual & pecah kelas Other.
+- Model utama dipilih tanpa set validasi terpisah → angka bisa sedikit optimistis.
+- Spark & HDFS masih di satu mesin → uji di klaster multi-node.
+- Coba model berbahasa Indonesia seperti IndoBERT untuk kategori yang sering tertukar.
+
+
+==================================================
+SLIDE 12 - PENUTUP
+==================================================
+
+TERIMA KASIH
+
+Demo dashboard: bigdata1-fc2cxkyhsbasxy2cwlvij2.streamlit.app
+Kode: github.com/Ridhorizqullah/big_data
+
+
+==================================================
+SLIDE CADANGAN (taruh setelah slide 12, buka hanya jika ditanya)
+==================================================
+
+Cadangan A — Alur penggabungan & pembersihan
+[Gambar: s1_alur_integrasi_dataset.png]
+
+Cadangan B — Alur preprocessing PySpark
+[Gambar: s1_alur_preprocessing.png]
+
+Cadangan C — Enam pipeline PySpark (E1/E2)
+[Gambar: s2_f1_enam_pipeline.png]
+
+
+==================================================
+SIAP DITANYA PENGUJI (BUKAN UNTUK SLIDE)
+==================================================
+
+T: Dashboard bilang naik +11,21% dari 70,32%, laporan bilang +4,78?
+J: Angka 70,32% adalah konstanta lama di kode dashboard, bukan baseline laporan. Pembanding yang sah adalah E2 (76,75%) karena data ujinya sama.
+
+T: Kenapa E1 (77,59%) lebih tinggi dari E2 (76,75%)?
+J: Data uji E1 lebih mudah: 37,33% judulnya sudah muncul di data latih. E2 tidak punya kebocoran itu.
+
+T: Katanya PySpark, kok model utama scikit-learn?
+J: PySpark dipakai untuk E1–E2 (pipeline & pembanding). Multi-Field dibangun dengan scikit-learn; memindahkannya ke PySpark ada di saran pengembangan.
+
+T: Datanya dari mana? Dua atau tiga sumber?
+J: Tiga portal: Glints, JobStreet, Karirhub.
+
+T: Kenapa ada Top-2?
+J: Banyak lowongan merangkap dua fungsi; Top-2 cocok untuk fitur rekomendasi kategori.
