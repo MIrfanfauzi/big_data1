@@ -43,7 +43,7 @@ CUSTOM_CSS = """
         color: var(--text-primary);
     }
     .stApp { background-color: var(--bg-canvas); }
-    .block-container { padding-top: 1.25rem; padding-bottom: 2.5rem; max-width: 1440px; }
+    .block-container { padding-top: 4rem; padding-bottom: 2.5rem; max-width: 1440px; }
     .kpi-card {
         background: var(--bg-card);
         border: 1px solid var(--border-subtle);
@@ -99,7 +99,7 @@ def fmt_idr(val: float) -> str:
 def style_fig(fig: go.Figure, height: int = 380) -> go.Figure:
     fig.update_layout(
         height=height,
-        margin=dict(l=16, r=16, t=36, b=16),
+        margin=dict(l=16, r=48, t=40, b=16),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="#FFFFFF",
         font=dict(family="Fira Sans, sans-serif", color="#0F172A", size=12),
@@ -235,7 +235,7 @@ with t_overview:
             title="Volume Lowongan per Kategori Pekerjaan",
             color_discrete_sequence=[PALETTE_MAIN[0]],
         )
-        fig_cat.update_traces(texttemplate="%{text:,}", textposition="outside")
+        fig_cat.update_traces(texttemplate="%{text:,}", textposition="outside", cliponaxis=False)
         fig_cat.update_layout(xaxis_title="Jumlah Lowongan", yaxis_title="")
         st.plotly_chart(style_fig(fig_cat, 430), use_container_width=True)
 
